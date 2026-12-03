@@ -1,0 +1,24 @@
+/* Shared look for Hatian's policy pages. Same colors as the app, which pass 4.5:1 contrast. */
+:root {
+  --bg: #FFF8EC; --surface: #FFFFFF; --text: #1D1D29; --muted: #66666E; --border: #EFE6D2;
+  --primary: #157A3C; --mango-soft: #FFF1C7; --mango-ink: #5C4300;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15151C; --surface: #22222C; --text: #F2F2F5; --muted: #A3A3AE; --border: #33333F;
+          --primary: #2DBA6B; --mango-soft: #352B12; --mango-ink: #FFE3A3; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+       font-family: "Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 20px; text-decoration: none; color: var(--text); }
+.brand span { font-size: 32px; }
+h1 { font-size: 30px; font-weight: 900; margin: 24px 0 4px; line-height: 1.2; }
+h2 { font-size: 20px; font-weight: 900; margin: 32px 0 8px; }
+p, li { font-weight: 600; }
+.updated { color: var(--muted); font-weight: 700; margin: 0 0 16px; }
+a { color: var(--primary); font-weight: 800; }
+.card { background: var(--surface); border: 2px solid var(--border); border-bottom-width: 6px; border-radius: 20px; padding: 16px 20px; margin: 16px 0; }
+.note { background: var(--mango-soft); color: var(--mango-ink); border-radius: 14px; padding: 12px 16px; font-weight: 700; }
+ol li, ul li { margin: 6px 0; }
+footer { margin-top: 48px; padding-top: 16px; border-top: 2px solid var(--border); color: var(--muted); font-weight: 700; display: flex; flex-wrap: wrap; gap: 16px; }
