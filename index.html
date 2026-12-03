@@ -38,7 +38,7 @@
     <h1 id="title">Join a group on Hatian</h1>
     <p id="intro">Hatian splits bills and keeps track of utang with your barkada.</p>
 
-    <div class="card">
+    <div id="joinCard" class="card">
       <a id="open" class="button primary" href="#">Open in Hatian</a>
       <div id="codeBox" class="hidden">
         <p>Or open Hatian, tap Join, and type:</p>
@@ -96,8 +96,9 @@
       open.href = 'hatian://join?d=' + copy;
       document.getElementById('title').textContent = 'A Hatian group was shared with you';
     } else {
-      open.classList.add('hidden');
-      document.getElementById('error').classList.remove('hidden');
+      // No group in the link: hide the empty card. Only a link that has something broken in it shows the error.
+      document.getElementById('joinCard').classList.add('hidden');
+      if (location.hash.length > 1 || location.search.length > 1) document.getElementById('error').classList.remove('hidden');
     }
 
     if (APP_STORE_URL) { const a = document.getElementById('appStore'); a.href = APP_STORE_URL; a.classList.remove('hidden'); }
