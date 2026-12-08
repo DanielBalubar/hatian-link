@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hatian: split bills, stay barkada</title>
 <meta name="description" content="Hatian splits bills and tracks utang with your barkada. Free Android beta. Download the APK directly, no Play Store needed.">
-<meta name="theme-color" content="#0F3D22">
+<meta name="theme-color" content="#0B2E1A">
 <link rel="canonical" href="https://danielbalubar.github.io/hatian-link/download.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root { --deep:#0F3D22; --deeper:#0B2E1A; --green:#157A3C; --green-2:#1E8F4A; --mango:#FFC233; --mango-2:#FFD86B; --mango-soft:#FFF1C7;
+  :root { --bg-1:#0B2E1A; --bg-2:#0F3D22; --bg-3:#082416; --card:#134A2A; --card-line:rgba(255,255,255,.09); --soft:rgba(255,255,255,.72); --deep:#0F3D22; --deeper:#0B2E1A; --green:#157A3C; --green-2:#1E8F4A; --mango:#FFC233; --mango-2:#FFD86B; --mango-soft:#FFF1C7;
           --ink:#1D1D29; --paper:#F6F6F3; --white:#FFFFFF; --muted:#5E5E66; --line:#E6E6E1; --brown:#5C4300; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { margin:0; font-family:Inter, system-ui, sans-serif; color:var(--ink); background:var(--paper); line-height:1.55; -webkit-font-smoothing:antialiased; }
+  body { margin:0; font-family:Inter, system-ui, sans-serif; color:#fff; background:var(--bg-1); line-height:1.55; -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
   img { max-width:100%; }
-  .wrap { width:min(1160px, 100% - clamp(32px, 8vw, 80px)); margin-inline:auto; }
+  .wrap { width:min(1440px, 100% - clamp(32px, 8vw, 96px)); margin-inline:auto; }
   .band { padding-block:clamp(56px, 9vw, 104px); }
   h1, h2, h3 { letter-spacing:-0.025em; line-height:1.08; margin:0; }
   h2 { font-size:clamp(32px, 4.6vw, 48px); font-weight:900; }
@@ -46,19 +46,20 @@
 
   /* Hero: deep green, dotted, full width */
   .hero { position:relative; background:linear-gradient(160deg, var(--deep), var(--deeper)); color:#fff; overflow:hidden; }
-  .hero-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(32px, 6vw, 80px); align-items:center; padding-block:clamp(48px, 8vw, 96px); }
+  .hero-grid { display:grid; grid-template-columns:1.25fr .75fr; gap:clamp(32px, 5vw, 72px); align-items:center; padding-block:clamp(36px, 5vw, 64px); }
   .hero .kicker { background:rgba(255,194,51,.14); color:var(--mango-2); border:1px solid rgba(255,194,51,.3); }
   .split-mango { position:absolute; right:-140px; top:50%; width:760px; height:760px; transform:translateY(-50%) rotate(-8deg); opacity:.09; pointer-events:none; }
   .hero-grid { position:relative; }
-  .hero h1 { font-size:clamp(48px, 7.4vw, 88px); font-weight:900; margin:18px 0 18px; }
+  .hero h1 { font-size:clamp(48px, 7.6vw, 132px); font-weight:900; margin:18px 0 22px; letter-spacing:-0.04em; line-height:.98; }
+  .hero h1 .l1 { white-space:nowrap; }
   .hero h1 em { font-style:normal; color:var(--mango); display:block; }
-  .hero .lede { color:rgba(255,255,255,.82); max-width:520px; margin:0 0 30px; }
+  .hero .lede { color:rgba(255,255,255,.82); max-width:620px; margin:0 0 30px; font-size:clamp(17px, 1.4vw, 21px); }
   .cta { display:flex; flex-wrap:wrap; gap:14px; align-items:center; }
   .fine { margin-top:18px; font-size:14px; color:rgba(255,255,255,.65); }
   .fine a { color:var(--mango-2); }
-  .stage { position:relative; justify-self:center; width:min(100%, 440px); }
+  .stage { position:relative; justify-self:end; width:min(100%, 460px); }
   .stage::before { content:""; position:absolute; inset:8% -6% 4%; border-radius:50%; background:radial-gradient(circle at 50% 45%, rgba(255,194,51,.55), rgba(255,194,51,0) 68%); }
-  .stage video { position:relative; width:100%; aspect-ratio:9/16; object-fit:contain; display:block; border-radius:30px; background:#FFF8EC; box-shadow:0 30px 70px rgba(0,0,0,.35); }
+  .stage video { position:relative; width:100%; max-height:calc(100vh - 140px); aspect-ratio:9/16; object-fit:contain; display:block; border-radius:30px; background:#FFF8EC; box-shadow:0 30px 70px rgba(0,0,0,.35); }
 
   /* Stats strip: mango, full width */
   .stats { background:var(--mango); color:var(--ink); }
@@ -83,11 +84,26 @@
   /* Tour: dark band, posters scroll sideways edge to edge */
   .tour { background:linear-gradient(180deg, var(--ink), #15151E); color:#fff; overflow:hidden; }
   .tour .head p { color:rgba(255,255,255,.7); }
-  .rail { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; padding:6px max(20px, calc((100vw - 1160px) / 2)) 26px; scrollbar-width:thin; }
+  .rail { display:flex; gap:20px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; cursor:grab; user-select:none; padding:6px max(clamp(16px, 4vw, 48px), calc((100vw - 1440px) / 2)) 26px; scroll-padding-inline:max(clamp(16px, 4vw, 48px), calc((100vw - 1440px) / 2)); scrollbar-width:thin; }
   .slide { flex:0 0 min(380px, 82vw); margin:0; scroll-snap-align:center; }
   .slide img { width:100%; height:auto; display:block; border-radius:22px; background:#2A2A36; box-shadow:0 18px 40px rgba(0,0,0,.35); }
   .slide figcaption { margin-top:12px; font-weight:700; color:rgba(255,255,255,.85); }
-  .hint { text-align:center; color:rgba(255,255,255,.5); font-size:14px; margin:0; }
+  .rail::-webkit-scrollbar { display:none; }
+  .rail.dragging { cursor:grabbing; scroll-snap-type:none; }
+  .rail img { pointer-events:none; -webkit-user-drag:none; }
+  .rail:focus-visible { outline:3px solid var(--mango); outline-offset:4px; }
+  .hint { display:flex; align-items:center; justify-content:center; gap:10px; color:rgba(255,255,255,.8); font-size:16px; font-weight:700; margin:6px 0 0; }
+  .hint svg { width:26px; height:26px; color:var(--mango); }
+  /* Mangi peeks in from the right edge: slides in, looks, blinks, ducks back. */
+  .tour { position:relative; }
+  .peeker { position:absolute; right:0; top:clamp(40px, 7vw, 84px); width:170px; height:170px; z-index:2; pointer-events:none; animation:peek 6s ease-in-out infinite; transform:translateX(62%); }
+  .peeker-art { width:170px; height:170px; transform:rotate(-18deg); }
+  .peek-eyes { transform-origin:100px 104px; animation:blink 6s infinite; }
+  .bubble { position:absolute; right:118px; top:-6px; background:#fff; color:var(--ink); font-weight:800; font-size:14px; padding:10px 14px; border-radius:16px 16px 4px 16px; white-space:nowrap; box-shadow:0 10px 24px rgba(0,0,0,.3); opacity:0; animation:talk 6s ease-in-out infinite; }
+  @keyframes peek { 0%, 8% { transform:translateX(70%); } 18%, 72% { transform:translateX(30%); } 82%, 100% { transform:translateX(70%); } }
+  @keyframes blink { 0%, 40%, 44%, 60%, 64%, 100% { transform:scaleY(1); } 42%, 62% { transform:scaleY(.1); } }
+  @keyframes talk { 0%, 20% { opacity:0; transform:translateY(6px); } 26%, 66% { opacity:1; transform:translateY(0); } 72%, 100% { opacity:0; transform:translateY(6px); } }
+  @media (prefers-reduced-motion: reduce) { .peeker, .peek-eyes, .bubble { animation:none; } .peeker { transform:translateX(30%); } .bubble { opacity:1; } }
 
   /* How it works */
   .how { background:var(--white); }
@@ -150,10 +166,42 @@
   .foot a { display:block; text-decoration:none; font-weight:600; margin-bottom:8px; color:#fff; }
   .copy { border-top:1px solid rgba(255,255,255,.1); padding-block:18px; font-size:13px; color:rgba(255,255,255,.5); }
 
+
+  /* Dark green theme for every section (easier on the eyes than white). */
+  .stats { background:var(--bg-3); color:#fff; border-block:1px solid var(--card-line); }
+  .term b { color:var(--mango); } .term span, .eq i { color:var(--soft); } .term.done b { color:#5FD38D; }
+  .features { background:var(--bg-1); }
+  .head p { color:var(--soft); }
+  .feature { background:var(--card); border-color:var(--card-line); }
+  .feature:hover { box-shadow:0 14px 30px rgba(0,0,0,.25); }
+  .ficon { background:rgba(255,194,51,.14); color:var(--mango); }
+  .feature p, .how p { color:var(--soft); }
+  .tour { background:var(--bg-3); }
+  .slide img { background:var(--card); }
+  .how { background:var(--bg-2); }
+  .how .card { background:var(--card); border:1px solid var(--card-line); }
+  .install { background:var(--bg-1); }
+  .ready { background:linear-gradient(135deg, var(--green), #116232); box-shadow:0 20px 50px rgba(0,0,0,.3); }
+  .warn { background:rgba(255,194,51,.1); color:var(--mango-2); }
+  .gstep { background:var(--card); border-color:var(--card-line); }
+  .gstep p, .brands, details p { color:var(--soft); }
+  .gnum { background:var(--mango); color:var(--ink); }
+  details { background:var(--card); border-color:var(--card-line); }
+  summary::after { color:var(--mango); }
+  .final { background:var(--bg-2); }
+  .finale { background:linear-gradient(135deg, #1A5A33, var(--bg-3)); border:1px solid var(--card-line); }
+  footer { background:#061C10; }
+  /* The QR card hugs its code and caption, with no empty space. */
+  .finale .qr { width:auto; padding:16px 16px 14px; }
+  .finale .qr p { color:var(--ink); margin:0; max-width:170px; font-size:13px; }
+  /* Footer logo: keep the mascot and the name on one line, centered. */
+  .foot .brand { display:flex; align-items:center; margin:0; }
+
   @media (max-width: 900px) {
+    .peeker { width:120px; height:120px; top:28px; } .peeker-art { width:120px; height:120px; } .bubble { right:84px; font-size:12px; }
     nav { display:none; } header .btn { margin-left:auto; }
     .hero-grid { grid-template-columns:1fr; text-align:left; }
-    .stage { width:min(100%, 340px); margin-top:8px; }
+    .stage { width:min(100%, 340px); margin-top:8px; justify-self:center; }
     .stats .wrap { grid-template-columns:repeat(2, 1fr); row-gap:22px; }
     .grid3 { grid-template-columns:1fr; }
     .ready, .finale { grid-template-columns:1fr; }
@@ -204,7 +252,7 @@ Hatian</a>
     <div class="wrap hero-grid">
       <div>
         <span class="kicker">Free beta for Android</span>
-        <h1>Split bills,<em>stay barkada.</em></h1>
+        <h1><span class="l1">Split bills,</span><em>stay barkada.</em></h1>
         <p class="lede">No more "magkano ako?" Hatian keeps track of who paid, who owes, and how much, so nobody does the math or chases utang awkwardly.</p>
         <div class="cta">
           <a class="btn btn-mango apk-link" href="https://github.com/DanielBalubar/hatian-link/releases/latest/download/Application_Hatian.apk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download for Android</span></a>
@@ -245,11 +293,39 @@ Hatian</a>
   </section>
 
   <section class="band tour" id="peek">
+    <div class="peeker" aria-hidden="true">
+      <span class="bubble">Silip lang! Drag the screens</span>
+      <svg class="peeker-art" aria-hidden="true" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M78 193C85.732 193 92 189.866 92 186C92 182.134 85.732 179 78 179C70.268 179 64 182.134 64 186C64 189.866 70.268 193 78 193Z" fill="#F08A1C"/>
+<path d="M124 193C131.732 193 138 189.866 138 186C138 182.134 131.732 179 124 179C116.268 179 110 182.134 110 186C110 189.866 116.268 193 124 193Z" fill="#F08A1C"/>
+<path d="M40 128C28 136 22.6667 146 24 158" stroke-width="11" stroke-linecap="round" stroke="#F08A1C"/>
+<path d="M162 112C178 101.333 184.667 87.3333 182 70" stroke-width="11" stroke-linecap="round" stroke="#F08A1C"/>
+<path d="M101 38C148 36 174 82 170 126C166 168 136 186 100 184C60 182 32 158 32 118C32 72 58 40 101 38Z" fill="#FF9A1F"/>
+<mask id="mkpeek" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="32" y="37" width="139" height="148">
+<path d="M101 38C148 36 174 82 170 126C166 168 136 186 100 184C60 182 32 158 32 118C32 72 58 40 101 38Z" fill="white"/>
+</mask>
+<g mask="url(#mkpeek)">
+<path d="M-10 -10H104V36C120 78 116 126 84 188V210H-10V-10Z" fill="#FFD43B"/>
+</g>
+<path d="M98 40C98 30 100 24 104 20" stroke-width="5" stroke-linecap="round" stroke="#7A4B1E"/>
+<path d="M104 24C112 8 134 2 154 8C146 24 126 32 104 24Z" fill="#2FA35A"/>
+<path d="M108 22C122 16 136 12 148 10" stroke-width="2.5" stroke-linecap="round" stroke="#1E7D41"/>
+
+
+
+
+<path d="M68 130C72.9706 130 77 127.314 77 124C77 120.686 72.9706 118 68 118C63.0294 118 59 120.686 59 124C59 127.314 63.0294 130 68 130Z" fill="#FF6B6B" fill-opacity="0.45"/>
+<path d="M134 130C138.971 130 143 127.314 143 124C143 120.686 138.971 118 134 118C129.029 118 125 120.686 125 124C125 127.314 129.029 130 134 130Z" fill="#FF6B6B" fill-opacity="0.45"/>
+<path d="M86 126C96 142 106 142 116 126H86Z" fill="#2B1D12"/>
+<path d="M93 136C98.3333 141.333 103.667 141.333 109 136C103.667 133.333 98.3333 133.333 93 136Z" fill="#FF6B6B"/>
+<g class="peek-eyes"><path d="M83 114C87.4183 114 91 109.523 91 104C91 98.4772 87.4183 94 83 94C78.5817 94 75 98.4772 75 104C75 109.523 78.5817 114 83 114Z" fill="#2B1D12"/><path d="M119 114C123.418 114 127 109.523 127 104C127 98.4772 123.418 94 119 94C114.582 94 111 98.4772 111 104C111 109.523 114.582 114 119 114Z" fill="#2B1D12"/><path d="M86 103C87.6569 103 89 101.657 89 100C89 98.3431 87.6569 97 86 97C84.3431 97 83 98.3431 83 100C83 101.657 84.3431 103 86 103Z" fill="white"/><path d="M122 103C123.657 103 125 101.657 125 100C125 98.3431 123.657 97 122 97C120.343 97 119 98.3431 119 100C119 101.657 120.343 103 122 103Z" fill="white"/></g></svg>
+
+    </div>
     <div class="wrap"><div class="head">
       <h2>Sneak peek</h2>
       <p class="lede">A few screens from the beta.</p>
     </div></div>
-    <div class="rail" tabindex="0" aria-label="App tour, scroll sideways">
+    <div class="rail" tabindex="0" aria-label="Sneak peek screens. Drag, swipe, or use the arrow keys.">
 <figure class="slide"><img src="https://danielbalubar.github.io/hatian-link/beta/beta-invite.png" alt="Invite your barkada" loading="lazy"><figcaption>Invite your barkada</figcaption></figure>
 <figure class="slide"><img src="https://danielbalubar.github.io/hatian-link/beta/story.png" alt="See who paid" loading="lazy"><figcaption>See who paid</figcaption></figure>
 <figure class="slide"><img src="https://danielbalubar.github.io/hatian-link/beta/split-bills.png" alt="Split any bill" loading="lazy"><figcaption>Split any bill</figcaption></figure>
@@ -257,7 +333,7 @@ Hatian</a>
 <figure class="slide"><img src="https://danielbalubar.github.io/hatian-link/beta/reminders.png" alt="Nudge, nicely" loading="lazy"><figcaption>Nudge, nicely</figcaption></figure>
 <figure class="slide"><img src="https://danielbalubar.github.io/hatian-link/beta/payment-qr.png" alt="Pay with QR" loading="lazy"><figcaption>Pay with QR</figcaption></figure>
     </div>
-    <p class="hint">More on the right →</p>
+    <p class="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5M4 12h16"/></svg>Drag left or right to see more</p>
   </section>
 
   <section class="band how" id="how">
@@ -408,6 +484,25 @@ Hatian</a><p>Split bills and track utang with your barkada. Free Android beta.</
 </footer>
 
 <script>
+  (() => {
+    const rail = document.querySelector('.rail');
+    let startX = 0, startLeft = 0, down = false;
+    rail.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      down = true; startX = e.clientX; startLeft = rail.scrollLeft;
+      rail.classList.add('dragging'); rail.setPointerCapture(e.pointerId);
+    });
+    rail.addEventListener('pointermove', (e) => { if (down) rail.scrollLeft = startLeft - (e.clientX - startX); });
+    const stop = () => { down = false; rail.classList.remove('dragging'); };
+    rail.addEventListener('pointerup', stop);
+    rail.addEventListener('pointercancel', stop);
+    rail.addEventListener('keydown', (e) => {
+      const step = rail.querySelector('.slide').offsetWidth + 20;
+      if (e.key === 'ArrowRight') { rail.scrollBy({ left: step, behavior: 'smooth' }); e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { rail.scrollBy({ left: -step, behavior: 'smooth' }); e.preventDefault(); }
+    });
+  })();
+
   // Version, size and date come from the newest GitHub release, so this page never goes stale.
   // If GitHub can't be reached, the buttons still work: they use the "latest" link.
   fetch('https://api.github.com/repos/DanielBalubar/hatian-link/releases/latest')
