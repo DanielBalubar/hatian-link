@@ -59,8 +59,13 @@
   .fine a { color:var(--mango-2); }
   .stage { position:relative; justify-self:end; width:min(100%, 460px); }
   .stage::before { content:""; position:absolute; inset:8% -6% 4%; border-radius:50%; background:radial-gradient(circle at 50% 45%, rgba(255,194,51,.55), rgba(255,194,51,0) 68%); }
-  .stage video { position:relative; width:100%; max-height:calc(100vh - 140px); aspect-ratio:9/16; object-fit:contain; display:block; border-radius:30px; background:#FFF8EC; box-shadow:0 30px 70px rgba(0,0,0,.35); }
+  .stage video { position:relative; width:100%; max-height:calc(100vh - 140px); aspect-ratio:9/16; object-fit:contain; display:block; border-radius:30px; background:#0B2E1A; border:1px solid rgba(255,255,255,.1); box-shadow:0 30px 70px rgba(0,0,0,.35); }
 
+  .sound { position:absolute; right:16px; bottom:16px; z-index:3; display:inline-flex; align-items:center; gap:8px; min-height:48px; padding:0 18px;
+           border-radius:999px; border:0; cursor:pointer; background:rgba(6,28,16,.78); color:#fff; font:700 15px Inter, system-ui, sans-serif; backdrop-filter:blur(8px); }
+  .sound:hover { background:rgba(6,28,16,.92); } .sound:focus-visible { outline:3px solid var(--mango); outline-offset:3px; }
+  .sound svg { width:22px; height:22px; } .sound .on { display:none; color:var(--mango); }
+  .sound[aria-pressed="true"] .on { display:block; } .sound[aria-pressed="true"] .off { display:none; }
   /* Stats strip: mango, full width */
   .stats { background:var(--mango); color:var(--ink); }
   .eq { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:clamp(12px, 3vw, 36px); padding-block:28px; text-align:center; }
@@ -261,7 +266,12 @@ Hatian</a>
         <p class="fine">Straight from us, <span class="size-inline">about 135 MB</span>. It is not in the Play Store yet, so <a href="#install">here is how to install it</a>.</p>
       </div>
       <div class="stage">
-        <video src="https://danielbalubar.github.io/hatian-link/beta/promo.mp4" autoplay muted loop playsinline aria-label="Hatian promo video"></video>
+        <video id="promo" src="https://danielbalubar.github.io/hatian-link/beta/hatian-promo.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Hatian promo video"></video>
+        <button class="sound" id="soundBtn" type="button" aria-pressed="false" aria-label="Turn sound on">
+          <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l4 6M21 9l-4 6"/></svg>
+          <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+          <span>Sound off</span>
+        </button>
       </div>
     </div>
   </section>
@@ -484,6 +494,20 @@ Hatian</a><p>Split bills and track utang with your barkada. Free Android beta.</
 </footer>
 
 <script>
+  // Sound starts off (browsers block autoplay with sound). One tap turns it on, from the start of the video.
+  (() => {
+    const video = document.getElementById('promo');
+    const btn = document.getElementById('soundBtn');
+    btn.addEventListener('click', () => {
+      const on = video.muted;
+      video.muted = !on;
+      if (on) { video.currentTime = 0; video.play().catch(() => {}); }
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? 'Turn sound off' : 'Turn sound on');
+      btn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
+    });
+  })();
+
   (() => {
     const rail = document.querySelector('.rail');
     let startX = 0, startLeft = 0, down = false;
